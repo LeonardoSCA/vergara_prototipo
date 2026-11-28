@@ -26,6 +26,8 @@ npm start
 
 Si el puerto está ocupado: `PORT=3001 npm start`.
 
+**Vercel:** el mismo código se despliega con API + login (`vercel.json`). En el panel de Vercel use **Node.js 22.x**. La base en la nube es temporal (`/tmp`); para revisión remota use las cuentas demo del README. Detalle en [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ## Acceso (login)
 
 Al abrir la app verá **Iniciar sesión** o **Registrarse**.

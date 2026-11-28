@@ -15,11 +15,22 @@ Variables opcionales:
 
 En la terminal aparece un **log** de cada petición a `/api/*` (método, ruta, código HTTP, duración).
 
-## Vercel u otros hosts estáticos
+## Vercel (enlace público con login)
 
-Un despliegue **solo estático** (sin Node) **no** sirve para la versión actual: faltan login, SQLite y sincronización de pedidos. Para demo académica use su laptop con `npm start` o un VPS con Node.
+El repo incluye `vercel.json`: Express en `@vercel/node` sirve la API y los archivos estáticos.
 
-Si en el futuro se separa front estático y API (ver `docs/PLAN_MEJORAS.md`), el front podría ir a Vercel y la API a Railway/Render/Fly.io.
+1. Conecte el repositorio en [vercel.com](https://vercel.com) (rama `main`).
+2. **Settings → General → Node.js Version → 22.x** (requerido por `node:sqlite`).
+3. Cada `git push` a `main` redespliega.
+
+**Base de datos en Vercel:** SQLite en `/tmp` (datos de demo; puede reiniciarse tras inactividad o nuevo deploy). Para revisión use **G6719** / **admin** (ver README).
+
+**Comprobar deploy:**
+
+- `https://<proyecto>.vercel.app/api/health` → JSON con `"entorno":"vercel"`.
+- Login con cuentas demo del README.
+
+**Local** sigue igual: `npm install` y `npm start` → `database/vergara.db` persistente en disco.
 
 ## GitHub
 

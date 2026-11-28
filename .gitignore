@@ -1,3 +1,5 @@
 node_modules/
 database/vergara.db
 database/vergara.db-journal
+database/*.db-wal
+database/*.db-shm

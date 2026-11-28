@@ -6,13 +6,18 @@ const auth = require("./auth");
 
 const RAIZ = path.join(__dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(RAIZ, "database", "config.json"), "utf8"));
-const archivoDb = path.resolve(RAIZ, config.sqlite.file);
+
+function rutaArchivoDb() {
+  if (process.env.VERCEL) return path.join("/tmp", "vergara.db");
+  return path.resolve(RAIZ, config.sqlite.file);
+}
 
 function conectar() {
   if (config.driver !== "sqlite") throw new Error("Solo SQLite está implementado; driver=" + config.driver);
+  const archivoDb = rutaArchivoDb();
   const nuevo = !fs.existsSync(archivoDb);
   const db = new DatabaseSync(archivoDb);
-  db.exec("PRAGMA journal_mode = WAL");
+  db.exec(process.env.VERCEL ? "PRAGMA journal_mode = DELETE" : "PRAGMA journal_mode = WAL");
   db.exec("PRAGMA foreign_keys = ON");
   const schema = fs.readFileSync(path.join(RAIZ, "database", "schema.sql"), "utf8");
   db.exec(schema);

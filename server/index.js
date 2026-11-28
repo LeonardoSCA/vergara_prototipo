@@ -21,7 +21,12 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/health", (req, res) => {
-  res.json({ ok: true, motor: db.config, mensaje: "Vergara Intelligent Logistics" });
+  res.json({
+    ok: true,
+    motor: db.config,
+    entorno: process.env.VERCEL ? "vercel" : "local",
+    mensaje: "Vergara Intelligent Logistics",
+  });
 });
 
 app.get("/api/datos", (req, res) => {
@@ -71,23 +76,27 @@ app.post("/api/auth/register", (req, res) => {
 
 app.use(express.static(RAIZ));
 
-const servidor = app.listen(PUERTO, () => {
-  const url = `http://localhost:${PUERTO}`;
-  console.log("\n  ═══════════════════════════════════════════════════");
-  console.log("   VERGARA INTELLIGENT LOGISTICS");
-  console.log("  ═══════════════════════════════════════════════════");
-  console.log(`   Abra en el navegador:  ${url}`);
-  console.log(`   Tests unitarios:       ${url}/tests.html`);
-  console.log(`   Base de datos:         database/vergara.db (SQLite)`);
-  console.log("  ═══════════════════════════════════════════════════\n");
-});
+module.exports = app;
 
-servidor.on("error", (err) => {
-  if (err.code === "EADDRINUSE") {
-    console.error(`\n  El puerto ${PUERTO} ya está en uso (otro "npm start" sigue activo).`);
-    console.error("  • Cierre esa terminal o detenga el proceso Node en ese puerto.");
-    console.error(`  • O use otro puerto:  PORT=3001 npm start\n`);
-    process.exit(1);
-  }
-  throw err;
-});
+if (!process.env.VERCEL) {
+  const servidor = app.listen(PUERTO, () => {
+    const url = `http://localhost:${PUERTO}`;
+    console.log("\n  ═══════════════════════════════════════════════════");
+    console.log("   VERGARA INTELLIGENT LOGISTICS");
+    console.log("  ═══════════════════════════════════════════════════");
+    console.log(`   Abra en el navegador:  ${url}`);
+    console.log(`   Tests unitarios:       ${url}/tests.html`);
+    console.log(`   Base de datos:         database/vergara.db (SQLite)`);
+    console.log("  ═══════════════════════════════════════════════════\n");
+  });
+
+  servidor.on("error", (err) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`\n  El puerto ${PUERTO} ya está en uso (otro "npm start" sigue activo).`);
+      console.error("  • Cierre esa terminal o detenga el proceso Node en ese puerto.");
+      console.error(`  • O use otro puerto:  PORT=3001 npm start\n`);
+      process.exit(1);
+    }
+    throw err;
+  });
+}
