@@ -1,0 +1,10 @@
+{
+  "driver": "sqlite",
+  "sqlite": {
+    "file": "database/vergara.db"
+  },
+  "postgres": {
+    "url": "postgresql://usuario:clave@localhost:5432/vergara",
+    "comentario": "Para producción: cambiar driver a postgres e implementar el adaptador en server/db.js"
+  }
+}
