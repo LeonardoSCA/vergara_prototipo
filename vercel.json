@@ -2,10 +2,24 @@
   "version": 2,
   "installCommand": "npm install",
   "builds": [
-    { "src": "server/index.js", "use": "@vercel/node" }
+    {
+      "src": "server/index.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "index.html",
+          "tests.html",
+          "css/**",
+          "js/**",
+          "database/schema.sql",
+          "database/seed.sql",
+          "database/seed-demo.sql",
+          "database/config.json"
+        ]
+      }
+    }
   ],
   "routes": [
-    { "handle": "filesystem" },
-    { "src": "/api/(.*)", "dest": "server/index.js" }
+    { "src": "/(.*)", "dest": "server/index.js" }
   ]
 }
